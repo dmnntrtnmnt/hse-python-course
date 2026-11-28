@@ -7,13 +7,14 @@
 Условие:
     Дано целое число секунд. Переведите его в формат ЧЧ:ММ:СС.
     Используйте только // и %.
+"""
 
 sec = int(input())
 hour = sec // 3600
 minute = sec % 3600 // 60
 second = sec % 60
 print(f"{hour:02d}:{minute:02d}:{second:02d}")
-"""
+
 if __name__ == "__main__":
     assert seconds_to_hms(3661) == "01:01:01"
     assert seconds_to_hms(0) == "00:00:00"
