@@ -10,32 +10,41 @@
 2.4. Верните список квадратов значений от 0 до n.
 2.5. Верните сумму значений от 0 до n, кратных 5.
 """
-
-
 def snapshots(n):
-    # TODO
-    pass
+    result = []
+    for x in range(n + 1):
+        result.append(x)
+    return result
 
 
 def multiples_of_three(n):
-    # TODO
-    pass
+    result = []
+    for x in range(n + 1):
+        if x % 3 == 0:
+            result.append(x)
+    return result
 
 
 def reversed_snapshots(n):
-    # TODO
-    pass
+    result = []
+    for x in range(n, -1, -1):
+        result.append(x)
+    return result
 
 
 def squares(n):
-    # TODO
-    pass
+    result = []
+    for x in range(n + 1):
+        result.append(x ** 2)
+    return result
 
 
 def sum_multiples_of_five(n):
-    # TODO
-    pass
-
+    total = 0
+    for x in range(n + 1):
+        if x % 5 == 0:
+            total += x
+    return total
 
 if __name__ == "__main__":
     assert snapshots(4) == [0, 1, 2, 3, 4]
