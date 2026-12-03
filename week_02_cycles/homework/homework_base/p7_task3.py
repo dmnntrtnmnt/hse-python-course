@@ -9,32 +9,34 @@
 3.4. Верните список сообщений, длина которых больше 5.
 3.5. Верните True, если есть хотя бы одна запись "ERROR:...".
 """
-
-
 def messages(logs):
-    # TODO
-    pass
-
+    result = []
+    for line in logs:
+        result.append(line.split(":", 1)[1])
+    return result
 
 def levels(logs):
-    # TODO
-    pass
-
+    result = []
+    for line in logs:
+        result.append(line.split(":", 1)[0])
+    return result
 
 def error_count(logs):
-    # TODO
-    pass
-
+    count = 0
+    for level in levels(logs):
+        if level == "ERROR":
+            count += 1
+    return count
 
 def long_messages(logs):
-    # TODO
-    pass
-
+    result = []
+    for message in messages(logs):
+        if len(message) > 5:
+            result.append(message)
+    return result
 
 def has_error(logs):
-    # TODO
-    pass
-
+    return error_count(logs) > 0
 
 if __name__ == "__main__":
     logs = ["INFO:start", "WARN:slow", "ERROR:fail", "INFO:done", "ERROR:crash"]
