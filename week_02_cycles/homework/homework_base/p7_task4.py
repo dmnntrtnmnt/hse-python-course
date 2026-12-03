@@ -10,31 +10,26 @@
 4.5. Верните список цен со скидкой 10% (x * 0.9).
 """
 
-
 def add_price(cart, price):
-    # TODO
-    pass
-
+    cart.append(price)
+    return cart
 
 def remove_first(cart):
-    # TODO
-    pass
-
+    cart.pop(0)
+    return cart
 
 def sorted_cart(cart):
-    # TODO
-    pass
-
+    cart.sort()
+    return cart
 
 def copy_cart(cart):
-    # TODO
-    pass
-
+    return cart.copy()
 
 def discounted(cart):
-    # TODO
-    pass
-
+    result = []
+    for x in cart:
+        result.append(x * 0.9)
+    return result
 
 if __name__ == "__main__":
     assert add_price([100, 200], 300) == [100, 200, 300]
