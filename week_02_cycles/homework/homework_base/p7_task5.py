@@ -10,31 +10,31 @@
 5.5. Верните список средних оценок по каждому студенту.
 """
 
-
 def flat(grades):
-    # TODO
-    pass
-
+    result = []
+    for row in grades:
+        for x in row:
+            result.append(x)
+    return result
 
 def total(grades):
-    # TODO
-    pass
-
+    return sum(flat(grades))
 
 def maximum(grades):
-    # TODO
-    pass
-
+    return max(flat(grades))
 
 def count_fives(grades):
-    # TODO
-    pass
-
+    count = 0
+    for x in flat(grades):
+        if x == 5:
+            count += 1
+    return count
 
 def averages(grades):
-    # TODO
-    pass
-
+    result = []
+    for row in grades:
+        result.append(sum(row) / len(row))
+    return result
 
 if __name__ == "__main__":
     grades = [[5, 4, 5], [3, 3, 4], [5, 5, 5]]
