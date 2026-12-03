@@ -17,36 +17,39 @@
 
 import re
 
-
 def hw_5_1_keys(data: str) -> list[str]:
     """Вернуть список ключей."""
-    # TODO: реализовать
-    pass
-
+    keys = []
+    for pair in data.split(";"):
+        keys.append(pair.split("=", 1)[0])
+    return keys
 
 def hw_5_2_values(data: str) -> list[str]:
     """Вернуть список значений."""
-    # TODO: реализовать
-    pass
-
+    values = []
+    for pair in data.split(";"):
+        values.append(pair.split("=", 1)[1])
+    return values
 
 def hw_5_3_all_nonempty(data: str) -> bool:
     """Вернуть True, если все значения непустые."""
-    # TODO: реализовать
-    pass
-
+    values = hw_5_2_values(data)
+    for value in values:
+        if value == "":
+            return False
+    return True
 
 def hw_5_4_has_digit(data: str) -> bool:
     """Вернуть True, если в строке есть хотя бы одна цифра."""
-    # TODO: реализовать
-    pass
-
+    return re.search(r"\d", data) is not None
 
 def hw_5_5_keys_latin(data: str) -> bool:
     """Вернуть True, если все ключи — только латинские буквы."""
-    # TODO: реализовать
-    pass
-
+    keys = hw_5_1_keys(data)
+    for key in keys:
+        if re.fullmatch(r"[a-zA-Z]+", key) is None:
+            return False
+    return True
 
 # ============================================================
 # Assert-тесты
