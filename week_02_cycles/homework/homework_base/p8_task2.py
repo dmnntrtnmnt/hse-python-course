@@ -19,36 +19,57 @@
 #   2.5. Вернуть словарь {поставка: число тегов только у неё}
 #        (теги, которых нет ни в одной другой поставке).
 
-
 def all_tags(supplies: dict[str, set[str]]) -> set[str]:
     """Объединение всех тегов."""
-    # TODO: реализовать
-    pass
-
+    result = set()
+    for tags in supplies.values():
+        result = result | tags
+    return result
 
 def common_tags(supplies: dict[str, set[str]]) -> set[str]:
     """Пересечение тегов всех поставок."""
-    # TODO: реализовать
-    pass
-
+    result = all_tags(supplies)
+    for tags in supplies.values():
+        result = result & tags
+    return result
 
 def most_common_tag(supplies: dict[str, set[str]]) -> tuple[str, int]:
     """Самый частый тег и число поставок с ним."""
-    # TODO: реализовать
-    pass
+    counts = {}
+    for tags in supplies.values():
+        for tag in tags:
+            if tag in counts:
+                counts[tag] += 1
+            else:
+                counts[tag] = 1
 
+    top_tag = ""
+    top_count = 0
+    for tag in sorted(counts):
+        if counts[tag] > top_count:
+            top_tag = tag
+            top_count = counts[tag]
+    return (top_tag, top_count)
 
 def supplies_with_fruit(supplies: dict[str, set[str]]) -> list[str]:
     """Поставки с тегом 'fruit' в порядке ключей."""
-    # TODO: реализовать
-    pass
-
+    result = []
+    for i, supply in enumerate(supplies):
+        if "fruit" in supplies[supply]:
+            result.append(supply)
+    return result
 
 def unique_tag_counts(supplies: dict[str, set[str]]) -> dict[str, int]:
     """Сколько уникальных (только у этой поставки) тегов у каждой поставки."""
-    # TODO: реализовать
-    pass
-
+    result = {}
+    for supply in supplies:
+        other_tags = set()
+        for other in supplies:
+            if other != supply:
+                other_tags = other_tags | supplies[other]
+        unique = supplies[supply] - other_tags
+        result[supply] = len(unique)
+    return result
 
 # ============================================================
 # Assert-тесты
