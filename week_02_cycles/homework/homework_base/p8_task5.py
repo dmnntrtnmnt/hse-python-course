@@ -14,36 +14,54 @@
 #   5.5. Вернуть True, если интервалы всех сессий корректны (start <= end),
 #        иначе False. Проверить через while по индексам.
 
-
 def total_and_count(sessions: list[tuple[str, int, int]]) -> tuple[int, int]:
     """Общая длительность и число сессий."""
-    # TODO: реализовать
-    pass
+    total = 0
+    for user, start, end in sessions:
+        total += end - start
+    return (total, len(sessions))
 
 
 def duration_by_user(sessions: list[tuple[str, int, int]]) -> dict[str, int]:
     """Суммарная длительность по пользователям."""
-    # TODO: реализовать
-    pass
+    result = {}
+    for user, start, end in sessions:
+        duration = end - start
+        if user in result:
+            result[user] += duration
+        else:
+            result[user] = duration
+    return result
 
 
 def short_session_users(sessions: list[tuple[str, int, int]], limit: int = 15) -> set[str]:
     """Пользователи с хотя бы одной сессией короче limit."""
-    # TODO: реализовать
-    pass
+    result = set()
+    for user, start, end in sessions:
+        if end - start < limit:
+            result.add(user)
+    return result
 
 
 def longest_session(sessions: list[tuple[str, int, int]]) -> tuple[str | None, int]:
     """Самая длинная сессия: (user, длительность)."""
-    # TODO: реализовать
-    pass
+    if len(sessions) == 0:
+        return (None, 0)
+
+    ordered = sorted(sessions, key=lambda x: (-(x[2] - x[1]), x[0]))
+    user, start, end = ordered[0]
+    return (user, end - start)
 
 
 def sessions_valid(sessions: list[tuple[str, int, int]]) -> bool:
     """True, если у всех сессий start <= end."""
-    # TODO: реализовать
-    pass
-
+    i = 0
+    while i < len(sessions):
+        user, start, end = sessions[i]
+        if start > end:
+            return False
+        i += 1
+    return True
 
 # ============================================================
 # Assert-тесты
