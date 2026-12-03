@@ -11,31 +11,31 @@
      (используйте int(x) для простоты).
 """
 
-
 def above_zero(temps):
-    # TODO
-    pass
-
+    result = []
+    for x in temps:
+        if x > 0:
+            result.append(x)
+    return result
 
 def total(temps):
-    # TODO
-    pass
-
+    return sum(temps)
 
 def average(temps):
-    # TODO
-    pass
-
+    return sum(temps) / len(temps)
 
 def below_minus_ten(temps):
-    # TODO
-    pass
-
+    count = 0
+    for x in temps:
+        if x < -10:
+            count += 1
+    return count
 
 def rounded(temps):
-    # TODO
-    pass
-
+    result = []
+    for x in temps:
+        result.append(int(x))
+    return result
 
 if __name__ == "__main__":
     temps = [3, -5, 0, 12, -15, 7, -20, 4]
