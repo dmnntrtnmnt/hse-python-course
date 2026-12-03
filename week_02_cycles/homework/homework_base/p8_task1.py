@@ -17,36 +17,52 @@
 #   1.5. Вернуть кортеж (самый активный пользователь, число строк);
 #        при равенстве — тот, кто встретился раньше.
 
-
 def log_parse(lines: list[str]) -> list[tuple[str, str, str]]:
-    """Разобрать строки лога в список кортежей."""
-    # TODO: реализовать
-    pass
+    result = []
+    for line in lines:
+        timestamp, user, action = line.split()
+        result.append((timestamp, user, action))
+    return result
 
 
 def log_users(lines: list[str]) -> set[str]:
-    """Множество пользователей из лога."""
-    # TODO: реализовать
-    pass
+    result = set()
+    for timestamp, user, action in log_parse(lines):
+        result.add(user)
+    return result
 
 
 def log_counts(lines: list[str]) -> dict[str, int]:
-    """Сколько строк у каждого пользователя (while по индексам)."""
-    # TODO: реализовать
-    pass
-
+    result = {}
+    i = 0
+    while i < len(lines):
+        timestamp, user, action = lines[i].split()
+        if user in result:
+            result[user] += 1
+        else:
+            result[user] = 1
+        i += 1
+    return result
 
 def log_first_seen(lines: list[str]) -> list[str]:
-    """Пользователи в порядке первого появления (enumerate + set)."""
-    # TODO: реализовать
-    pass
-
+    result = []
+    seen = set()
+    for i, line in enumerate(lines):
+        timestamp, user, action = line.split()
+        if user not in seen:
+            seen.add(user)
+            result.append(user)
+    return result
 
 def log_top_user(lines: list[str]) -> tuple[str, int]:
-    """Самый активный пользователь и число его строк."""
-    # TODO: реализовать
-    pass
-
+    counts = log_counts(lines)
+    top_user = ""
+    top_count = 0
+    for user in log_first_seen(lines):
+        if counts[user] > top_count:
+            top_user = user
+            top_count = counts[user]
+    return (top_user, top_count)
 
 # ============================================================
 # Assert-тесты
