@@ -23,23 +23,27 @@
 #        бесплатной доставки free_from=3000.0), округлив до 2 знаков.
 #   2.5. Сформировать строку чека вида "Total: <сумма> RUB".
 
-
 def hw_2_1_delivery_cost(weight_kg: float, base_rate: float = 300.0) -> float:
     """Вернуть стоимость доставки по весу."""
-    # TODO: реализовать
-    pass
+    if weight_kg <= 1:
+        return base_rate
+    return base_rate + (weight_kg - 1) * 50
 
 
 def hw_2_2_promo_discount(code: str = "") -> float:
     """Вернуть размер скидки (0.10, 0.20 или 0.0) по промокоду."""
-    # TODO: реализовать
-    pass
+    if code == "WELCOME10":
+        return 0.10
+    elif code == "VIP20":
+        return 0.20
+    else:
+        return 0.0
 
 
 def hw_2_3_apply_discount(subtotal: float, code: str = "") -> float:
     """Вернуть сумму товаров после применения промокода."""
-    # TODO: реализовать
-    pass
+    discount = hw_2_2_promo_discount(code)
+    return subtotal * (1 - discount)
 
 
 def hw_2_4_final_total(
@@ -49,8 +53,14 @@ def hw_2_4_final_total(
     free_from: float = 3000.0,
 ) -> float:
     """Вернуть итоговую стоимость заказа с доставкой (round до 2 знаков)."""
-    # TODO: реализовать
-    pass
+    discounted = hw_2_3_apply_discount(subtotal, code)
+
+    if discounted >= free_from:
+        delivery = 0.0
+    else:
+        delivery = hw_2_1_delivery_cost(weight_kg)
+
+    return round(discounted + delivery, 2)
 
 
 def hw_2_5_receipt_line(
@@ -59,9 +69,8 @@ def hw_2_5_receipt_line(
     code: str = "",
 ) -> str:
     """Вернуть строку 'Total: <сумма> RUB'."""
-    # TODO: реализовать
-    pass
-
+    total = hw_2_4_final_total(subtotal, weight_kg, code)
+    return f"Total: {total} RUB"
 
 # ============================================================
 # Assert-тесты
