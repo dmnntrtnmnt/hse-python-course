@@ -18,36 +18,41 @@
 #   1.5. Проверить, хватит ли остатков на складе для выполнения заказа
 #        order вида {товар: нужное_количество}.
 
-
 def hw_1_1_get_qty(stock: dict[str, int], name: str) -> int:
     """Вернуть количество товара name или 0, если его нет."""
-    # TODO: реализовать
-    pass
+    return stock.get(name, 0)
 
 
 def hw_1_2_add_stock(stock: dict[str, int], name: str, delta: int) -> dict[str, int]:
     """Вернуть копию словаря stock с увеличенным на delta остатком name."""
-    # TODO: реализовать
-    pass
+    result = stock.copy()
+    result[name] = result.get(name, 0) + delta
+    return result
 
 
 def hw_1_3_out_of_stock(stock: dict[str, int]) -> list[str]:
     """Вернуть отсортированный список товаров с нулевым остатком."""
-    # TODO: реализовать
-    pass
+    result = []
+    for name in stock:
+        if stock[name] == 0:
+            result.append(name)
+    return sorted(result)
 
 
 def hw_1_4_total_value(stock: dict[str, int], prices: dict[str, float]) -> float:
     """Вернуть суммарную стоимость товаров на складе."""
-    # TODO: реализовать
-    pass
+    total = 0.0
+    for name in stock:
+        total += stock[name] * prices.get(name, 0)
+    return total
 
 
 def hw_1_5_can_fulfill(stock: dict[str, int], order: dict[str, int]) -> bool:
     """Вернуть True, если каждого товара из order хватает в stock."""
-    # TODO: реализовать
-    pass
-
+    for name in order:
+        if stock.get(name, 0) < order[name]:
+            return False
+    return True
 
 # ============================================================
 # Assert-тесты
