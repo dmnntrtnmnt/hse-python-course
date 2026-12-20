@@ -26,33 +26,29 @@ import math
 
 def hw_4_1_boxes_needed(total_items: int, box_size: int) -> int:
     """Вернуть минимальное число коробок через math.ceil."""
-    # TODO: реализовать
-    pass
+    return math.ceil(total_items / box_size)
 
 
 def hw_4_2_distance(x1: float, y1: float, x2: float, y2: float) -> float:
     """Вернуть расстояние между точками, округлённое до 2 знаков."""
-    # TODO: реализовать
-    pass
+    distance = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
+    return round(distance, 2)
 
 
 def hw_4_3_top_k(items: list, k: int) -> list[tuple]:
     """Вернуть k самых частых элементов через Counter.most_common(k)."""
-    # TODO: реализовать
-    pass
+    return Counter(items).most_common(k)
 
 
 def hw_4_4_read_theme(config_json: str) -> str:
     """Распарсить JSON и вернуть значение 'theme' или 'light'."""
-    # TODO: реализовать
-    pass
+    config = json.loads(config_json)
+    return config.get("theme", "light")
 
 
 def hw_4_5_to_json(result: dict) -> str:
     """Преобразовать словарь в JSON-строку с sort_keys=True."""
-    # TODO: реализовать
-    pass
-
+    return json.dumps(result, sort_keys=True)
 
 # ============================================================
 # Assert-тесты
