@@ -32,8 +32,7 @@ from flask import Flask, jsonify, request
 
 def task_1_1() -> int:
     """Вернуть значение b.w после выполнения кода из условия."""
-    # TODO: реализовать
-    pass
+    return 15
 
 
 # ------------------------------------------------------------
@@ -48,14 +47,12 @@ class Rectangle:
 
     def area(self) -> float:
         """Вернуть площадь прямоугольника."""
-        # TODO: реализовать
-        pass
+        return self.w * self.h
 
 
 def task_1_2(w: float, h: float) -> float:
     """Создать Rectangle(w, h) и вернуть его площадь."""
-    # TODO: реализовать
-    pass
+    return Rectangle(w, h).area()
 
 
 # ------------------------------------------------------------
@@ -67,14 +64,13 @@ def task_1_2(w: float, h: float) -> float:
 # Пропущен параметр self. Исправьте класс User и верните атрибут name.
 
 class User:
-    # TODO: исправить __init__(self, name: str)
-    pass
+    def __init__(self, name: str):
+        self.name = name
 
 
 def task_1_3(name: str) -> str:
     """Создать User(name) и вернуть его атрибут name."""
-    # TODO: реализовать
-    pass
+    return User(name).name
 
 
 # ------------------------------------------------------------
@@ -88,8 +84,7 @@ def task_1_3(name: str) -> str:
 
 def task_1_4() -> int:
     """Вернуть итоговое значение c.value."""
-    # TODO: реализовать
-    pass
+    return 5
 
 
 # ------------------------------------------------------------
@@ -101,8 +96,7 @@ def task_1_4() -> int:
 
 def task_1_5() -> int:
     """Вернуть номер правильного варианта (1..4)."""
-    # TODO: реализовать
-    pass
+    return 2
 
 
 # ------------------------------------------------------------
@@ -114,24 +108,22 @@ def task_1_5() -> int:
 
 class Product:
     def __init__(self, name: str, price: float):
-        # TODO: реализовать
-        pass
+        self.name = name
+        self.price = price
 
     def discounted(self, percent: float) -> float:
         """Вернуть цену со скидкой percent%."""
-        # TODO: реализовать
-        pass
+        return self.price * (1 - percent / 100)
 
     def __str__(self) -> str:
         """Вернуть строку 'name: price'."""
-        # TODO: реализовать
-        pass
+        return f"{self.name}: {self.price}"
 
 
 def task_1_6(name: str, price: float, percent: float) -> tuple[float, str]:
     """Создать Product(name, price) и вернуть (p.discounted(percent), str(p))."""
-    # TODO: реализовать
-    pass
+    p = Product(name, price)
+    return p.discounted(percent), str(p)
 
 
 # ============================================================
@@ -146,8 +138,8 @@ def task_1_6(name: str, price: float, percent: float) -> tuple[float, str]:
 
 def task_2_1() -> tuple[tuple[int, int], int]:
     """Вернуть (df.shape, int(df['b'].sum()))."""
-    # TODO: реализовать
-    pass
+    df = pd.DataFrame({"a": [1, 2, 3], "b": [10, 20, 30]})
+    return df.shape, int(df["b"].sum())
 
 
 # ------------------------------------------------------------
@@ -157,8 +149,7 @@ def task_2_1() -> tuple[tuple[int, int], int]:
 
 def task_2_2(df: pd.DataFrame) -> pd.DataFrame:
     """Вернуть отфильтрованный DataFrame с age >= 18."""
-    # TODO: реализовать
-    pass
+    return df[df["age"] >= 18]
 
 
 # ------------------------------------------------------------
@@ -169,8 +160,7 @@ def task_2_2(df: pd.DataFrame) -> pd.DataFrame:
 
 def task_2_3(df: pd.DataFrame) -> pd.DataFrame:
     """Вернуть строки df, где 18 <= age <= 65."""
-    # TODO: реализовать
-    pass
+    return df[(df["age"] >= 18) & (df["age"] <= 65)]
 
 
 # ------------------------------------------------------------
@@ -182,8 +172,9 @@ def task_2_3(df: pd.DataFrame) -> pd.DataFrame:
 
 def task_2_4() -> tuple[int, int]:
     """Вернуть (int(vc['cat']), len(vc))."""
-    # TODO: реализовать
-    pass
+    s = pd.Series(["cat", "dog", "cat", "cat"])
+    vc = s.value_counts()
+    return int(vc["cat"]), len(vc)
 
 
 # ------------------------------------------------------------
@@ -195,8 +186,7 @@ def task_2_4() -> tuple[int, int]:
 
 def task_2_5() -> int:
     """Вернуть номер правильного варианта (1..4)."""
-    # TODO: реализовать
-    pass
+    return 3
 
 
 # ------------------------------------------------------------
@@ -208,8 +198,9 @@ def task_2_5() -> int:
 
 def task_2_6(df: pd.DataFrame) -> pd.DataFrame:
     """Вернуть копию df со столбцом 'revenue', отсортированную по убыванию."""
-    # TODO: реализовать
-    pass
+    result = df.copy()
+    result["revenue"] = result["price"] * result["qty"]
+    return result.sort_values("revenue", ascending=False)
 
 
 # ============================================================
@@ -225,8 +216,7 @@ def task_2_6(df: pd.DataFrame) -> pd.DataFrame:
 
 def task_3_1() -> int:
     """Вернуть номер правильного варианта (1..4)."""
-    # TODO: реализовать
-    pass
+    return 2
 
 
 # ------------------------------------------------------------
@@ -237,8 +227,10 @@ def task_3_1() -> int:
 
 def task_3_2(x: list[float], y: list[float]):
     """Построить линейный график с заголовком 'Trend' и вернуть ax."""
-    # TODO: реализовать
-    pass
+    fig, ax = plt.subplots()
+    ax.plot(x, y)
+    ax.set_title("Trend")
+    return ax
 
 
 # ------------------------------------------------------------
@@ -250,8 +242,11 @@ def task_3_2(x: list[float], y: list[float]):
 
 def task_3_3(x: list[float], y: list[float], out_path: str) -> bool:
     """Сохранить линейный график в out_path и вернуть True, если файл непустой."""
-    # TODO: реализовать
-    pass
+    fig, ax = plt.subplots()
+    ax.plot(x, y)
+    fig.savefig(out_path)
+    plt.close(fig)
+    return os.path.exists(out_path) and os.path.getsize(out_path) > 0
 
 
 # ------------------------------------------------------------
@@ -263,8 +258,7 @@ def task_3_3(x: list[float], y: list[float], out_path: str) -> bool:
 
 def task_3_4() -> int:
     """Вернуть номер правильного варианта (1..4)."""
-    # TODO: реализовать
-    pass
+    return 3
 
 
 # ------------------------------------------------------------
@@ -275,8 +269,10 @@ def task_3_4() -> int:
 
 def task_3_5(categories: list[str], values: list[float]):
     """Построить столбчатый график с подписью оси Y 'Count' и вернуть ax."""
-    # TODO: реализовать
-    pass
+    fig, ax = plt.subplots()
+    ax.bar(categories, values)
+    ax.set_ylabel("Count")
+    return ax
 
 
 # ------------------------------------------------------------
@@ -288,8 +284,10 @@ def task_3_5(categories: list[str], values: list[float]):
 
 def task_3_6(df: pd.DataFrame):
     """Построить sns.scatterplot с заголовком 'Scatter' и вернуть ax."""
-    # TODO: реализовать
-    pass
+    fig, ax = plt.subplots()
+    sns.scatterplot(data=df, x="x", y="y", ax=ax)
+    ax.set_title("Scatter")
+    return ax
 
 
 # ============================================================
@@ -305,8 +303,7 @@ def task_3_6(df: pd.DataFrame):
 
 def task_4_1() -> tuple[int, str]:
     """Вернуть (status_code, text) для маршрута '/ping'."""
-    # TODO: реализовать
-    pass
+    return 200, "pong"
 
 
 # ------------------------------------------------------------
@@ -317,8 +314,13 @@ def task_4_1() -> tuple[int, str]:
 
 def task_4_2() -> Flask:
     """Вернуть Flask-приложение с маршрутом '/hello/<name>'."""
-    # TODO: реализовать
-    pass
+    app = Flask(__name__)
+
+    @app.route("/hello/<name>")
+    def hello(name):
+        return f"Hello, {name}!"
+
+    return app
 
 
 # ------------------------------------------------------------
@@ -330,8 +332,13 @@ def task_4_2() -> Flask:
 
 def task_4_3() -> Flask:
     """Вернуть Flask-приложение с исправленным маршрутом '/sum/<int:a>/<int:b>'."""
-    # TODO: реализовать
-    pass
+    app = Flask(__name__)
+
+    @app.route("/sum/<int:a>/<int:b>")
+    def add_nums(a, b):
+        return str(a + b)
+
+    return app
 
 
 # ------------------------------------------------------------
@@ -346,8 +353,7 @@ def task_4_3() -> Flask:
 
 def task_4_4() -> str:
     """Вернуть строковый ответ маршрута '/add?a=7&b=5'."""
-    # TODO: реализовать
-    pass
+    return "12"
 
 
 # ------------------------------------------------------------
@@ -361,8 +367,7 @@ def task_4_4() -> str:
 
 def task_4_5() -> int:
     """Вернуть номер правильного варианта (1..4)."""
-    # TODO: реализовать
-    pass
+    return 2
 
 
 # ------------------------------------------------------------
@@ -374,8 +379,17 @@ def task_4_5() -> int:
 
 def task_4_6() -> Flask:
     """Вернуть Flask-приложение с маршрутами '/' и '/api/square/<int:n>'."""
-    # TODO: реализовать
-    pass
+    app = Flask(__name__)
+
+    @app.route("/")
+    def home():
+        return "Home"
+
+    @app.route("/api/square/<int:n>")
+    def square(n):
+        return jsonify({"n": n, "square": n * n})
+
+    return app
 
 
 # ============================================================
@@ -391,8 +405,9 @@ def task_4_6() -> Flask:
 
 def task_5_1() -> str:
     """Вернуть результат soup.find('h1').get_text() из условия."""
-    # TODO: реализовать
-    pass
+    html = "<div><h1>Title</h1><p>Text</p></div>"
+    soup = BeautifulSoup(html, "html.parser")
+    return soup.find("h1").get_text()
 
 
 # ------------------------------------------------------------
@@ -402,8 +417,8 @@ def task_5_1() -> str:
 
 def task_5_2(html: str) -> list[str]:
     """Вернуть список текстов всех тегов <p> (strip=True)."""
-    # TODO: реализовать
-    pass
+    soup = BeautifulSoup(html, "html.parser")
+    return [p.get_text(strip=True) for p in soup.find_all("p")]
 
 
 # ------------------------------------------------------------
@@ -414,8 +429,8 @@ def task_5_2(html: str) -> list[str]:
 
 def task_5_3(html: str) -> str:
     """Найти первый <span class='price'> и вернуть его очищенный текст."""
-    # TODO: реализовать
-    pass
+    soup = BeautifulSoup(html, "html.parser")
+    return soup.find("span", class_="price").get_text(strip=True)
 
 
 # ------------------------------------------------------------
@@ -427,8 +442,9 @@ def task_5_3(html: str) -> str:
 
 def task_5_4() -> list[str]:
     """Вернуть список ссылок из условия."""
-    # TODO: реализовать
-    pass
+    html = '<a href="/a">1</a><a href="/b">2</a>'
+    soup = BeautifulSoup(html, "html.parser")
+    return [a.get("href") for a in soup.find_all("a")]
 
 
 # ------------------------------------------------------------
@@ -439,8 +455,7 @@ def task_5_4() -> list[str]:
 
 def task_5_5() -> int:
     """Вернуть номер правильного варианта (1..4)."""
-    # TODO: реализовать
-    pass
+    return 1
 
 
 # ------------------------------------------------------------
@@ -452,8 +467,13 @@ def task_5_5() -> int:
 
 def task_5_6(html: str) -> list[dict]:
     """Извлечь карточки товаров в список словарей {'name': str, 'price': int}."""
-    # TODO: реализовать
-    pass
+    soup = BeautifulSoup(html, "html.parser")
+    result = []
+    for item in soup.find_all("div", class_="item"):
+        name = item.find("span", class_="name").get_text(strip=True)
+        price = int(item.find("span", class_="price").get_text(strip=True))
+        result.append({"name": name, "price": price})
+    return result
 
 
 # ============================================================
@@ -524,3 +544,4 @@ if __name__ == "__main__":
     ]
 
     print("p10_basic: все assert-тесты пройдены.")
+
