@@ -29,27 +29,34 @@ import seaborn as sns
 
 def hw_3_1_line_chart(days: list[int], temps: list[float]):
     """Построить линейный график температуры и вернуть ax."""
-    # TODO: реализовать
-    pass
+    fig, ax = plt.subplots()
+    ax.plot(days, temps)
+    ax.set_title("Temperature")
+    ax.set_xlabel("Day")
+    ax.set_ylabel("Celsius")
+    return ax
 
 
 def hw_3_2_bar_chart(cities: list[str], counts: list[int]):
     """Построить столбчатый график с заголовком 'Users' и вернуть ax."""
-    # TODO: реализовать
-    pass
+    fig, ax = plt.subplots()
+    ax.bar(cities, counts)
+    ax.set_title("Users")
+    return ax
 
 
 def hw_3_3_hist_chart(df: pd.DataFrame, col: str, bins: int = 5):
     """Построить sns.histplot по столбцу col и вернуть ax."""
-    # TODO: реализовать
-    pass
+    fig, ax = plt.subplots()
+    sns.histplot(data=df, x=col, bins=bins, ax=ax)
+    ax.set_title(f"Distribution of {col}")
+    return ax
 
 
 def hw_3_4_save_figure(fig, out_path: str) -> bool:
     """Сохранить fig в out_path и проверить, что файл непустой."""
-    # TODO: реализовать
-    pass
-
+    fig.savefig(out_path)
+    return os.path.exists(out_path) and os.path.getsize(out_path) > 0
 
 # ============================================================
 # Assert-тесты
