@@ -20,36 +20,48 @@
 #   3.5. Разделить сумму корректных целых чисел из raw_values на их количество;
 #        если корректных чисел нет (ZeroDivisionError), вернуть 0.0.
 
-
 def hw_3_1_safe_int(s, default: int = 0) -> int:
     """Вернуть int(s) или default при ValueError / TypeError."""
-    # TODO: реализовать
-    pass
+    try:
+        return int(s)
+    except (ValueError, TypeError):
+        return default
 
 
 def hw_3_2_safe_index(items: list, idx: int):
     """Вернуть items[idx] или None при IndexError."""
-    # TODO: реализовать
-    pass
+    try:
+        return items[idx]
+    except IndexError:
+        return None
 
 
 def hw_3_3_extract_float(data: dict, key: str) -> float | None:
     """Вернуть float(data[key]) или None при отсутствии ключа / ошибке типа."""
-    # TODO: реализовать
-    pass
+    try:
+        return float(data[key])
+    except (KeyError, ValueError, TypeError):
+        return None
 
 
 def hw_3_4_parse_ints(raw_values: list[str]) -> list[int]:
     """Вернуть список успешно распознанных целых чисел."""
-    # TODO: реализовать
-    pass
+    result = []
+    for value in raw_values:
+        try:
+            result.append(int(value))
+        except (ValueError, TypeError):
+            continue
+    return result
 
 
 def hw_3_5_safe_average(raw_values: list[str]) -> float:
     """Вернуть среднее распознанных чисел или 0.0, если их нет."""
-    # TODO: реализовать
-    pass
-
+    numbers = hw_3_4_parse_ints(raw_values)
+    try:
+        return sum(numbers) / len(numbers)
+    except ZeroDivisionError:
+        return 0.0
 
 # ============================================================
 # Assert-тесты
