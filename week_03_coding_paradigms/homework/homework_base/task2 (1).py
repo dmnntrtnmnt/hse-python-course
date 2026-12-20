@@ -23,33 +23,30 @@ import pandas as pd
 
 def hw_2_1_table_info(df: pd.DataFrame) -> tuple[int, list[str]]:
     """Вернуть (количество строк, список столбцов)."""
-    # TODO: реализовать
-    pass
+    return (len(df), list(df.columns))
 
 
 def hw_2_2_filter_by_rating(df: pd.DataFrame, min_rating: float) -> pd.DataFrame:
     """Вернуть строки с rating >= min_rating."""
-    # TODO: реализовать
-    pass
+    return df[df["rating"] >= min_rating]
 
 
 def hw_2_3_add_profit(df: pd.DataFrame) -> pd.DataFrame:
     """Вернуть копию таблицы со столбцом 'profit' = gross - budget."""
-    # TODO: реализовать
-    pass
+    result = df.copy()
+    result["profit"] = result["gross"] - result["budget"]
+    return result
 
 
 def hw_2_4_mean_rating_by_genre(df: pd.DataFrame) -> dict[str, float]:
     """Вернуть словарь средних рейтингов по жанрам (round до 2 знаков)."""
-    # TODO: реализовать
-    pass
+    return df.groupby("genre")["rating"].mean().round(2).to_dict()
 
 
 def hw_2_5_top_grossing_titles(df: pd.DataFrame, n: int = 3) -> list[str]:
     """Вернуть список названий топ-n фильмов по убыванию 'gross'."""
-    # TODO: реализовать
-    pass
-
+    result = df.sort_values("gross", ascending=False)
+    return list(result.head(n)["title"])
 
 # ============================================================
 # Assert-тесты
