@@ -23,36 +23,61 @@
 from bs4 import BeautifulSoup
 from flask import Flask, jsonify, request
 
-
 def hw_4_1_basic_app() -> Flask:
     """Создать Flask-приложение с маршрутами '/status' и '/greet/<name>'."""
-    # TODO: реализовать
-    pass
+    app = Flask(__name__)
+
+    @app.route("/status")
+    def status():
+        return jsonify({"status": "ok"})
+
+    @app.route("/greet/<name>")
+    def greet(name):
+        return f"Hi, {name}!"
+
+    return app
 
 
 def hw_4_2_multiply_app() -> Flask:
     """Создать Flask-приложение с маршрутом '/multiply?a=...&b=...'."""
-    # TODO: реализовать
-    pass
+    app = Flask(__name__)
+
+    @app.route("/multiply")
+    def multiply():
+        a = int(request.args.get("a", 1))
+        b = int(request.args.get("b", 1))
+        return str(a * b)
+
+    return app
 
 
 def hw_4_3_extract_h1(html: str) -> str:
     """Вернуть очищенный текст первого <h1> или '' при его отсутствии."""
-    # TODO: реализовать
-    pass
+    soup = BeautifulSoup(html, "html.parser")
+    h1 = soup.find("h1")
+    if h1 is None:
+        return ""
+    return h1.get_text(strip=True)
 
 
 def hw_4_4_extract_links(html: str) -> list[str]:
     """Вернуть список всех непустых значений href у тегов <a>."""
-    # TODO: реализовать
-    pass
+    soup = BeautifulSoup(html, "html.parser")
+    result = []
+    for link in soup.find_all("a"):
+        href = link.get("href")
+        if href:
+            result.append(href)
+    return result
 
 
 def hw_4_5_sum_prices(html: str) -> int:
     """Просуммировать целые числа внутри всех <span class='price'>."""
-    # TODO: реализовать
-    pass
-
+    soup = BeautifulSoup(html, "html.parser")
+    total = 0
+    for price in soup.find_all("span", class_="price"):
+        total += int(price.get_text(strip=True))
+    return total
 
 # ============================================================
 # Assert-тесты
