@@ -24,8 +24,8 @@ import math
 
 def task_1_1() -> tuple[int, int]:
     """Вернуть (d['a'], len(d)) для словаря из условия."""
-    # TODO: реализовать
-    pass
+    d = {"a": 10, "b": 20}
+    return d["a"], len(d)
 
 
 # ------------------------------------------------------------
@@ -36,8 +36,7 @@ def task_1_1() -> tuple[int, int]:
 
 def task_1_2(grades: dict[str, int], name: str) -> int:
     """Вернуть оценку студента name или 0, если его нет в словаре."""
-    # TODO: реализовать
-    pass
+    return grades.get(name, 0)
 
 
 # ------------------------------------------------------------
@@ -49,8 +48,8 @@ def task_1_2(grades: dict[str, int], name: str) -> int:
 
 def task_1_3(point: tuple[int, int]) -> str:
     """Создать словарь с ключами-кортежами (0, 0) и (1, 2) и вернуть метку точки."""
-    # TODO: реализовать
-    pass
+    points = {(0, 0): "start", (1, 2): "finish"}
+    return points[point]
 
 
 # ------------------------------------------------------------
@@ -64,8 +63,10 @@ def task_1_3(point: tuple[int, int]) -> str:
 
 def task_1_4() -> tuple[int, int, bool]:
     """Вернуть (d['x'], len(d), 'y' in d) после операций из условия."""
-    # TODO: реализовать
-    pass
+    d = {"x": 1, "y": 2}
+    d["x"] = 5
+    d["z"] = 3
+    return d["x"], len(d), "y" in d
 
 
 # ------------------------------------------------------------
@@ -77,8 +78,7 @@ def task_1_4() -> tuple[int, int, bool]:
 
 def task_1_5() -> int:
     """Вернуть номер правильного варианта (1..4)."""
-    # TODO: реализовать
-    pass
+    return 2
 
 
 # ------------------------------------------------------------
@@ -89,8 +89,10 @@ def task_1_5() -> int:
 
 def task_1_6(s: str) -> dict[str, int]:
     """Вернуть словарь частот символов строки s."""
-    # TODO: реализовать
-    pass
+    result = {}
+    for char in s:
+        result[char] = result.get(char, 0) + 1
+    return result
 
 
 # ============================================================
@@ -105,8 +107,7 @@ def task_1_6(s: str) -> dict[str, int]:
 
 def task_2_1(d: dict[str, int]) -> int:
     """Вернуть сумму всех значений словаря d."""
-    # TODO: реализовать
-    pass
+    return sum(d.values())
 
 
 # ------------------------------------------------------------
@@ -116,8 +117,10 @@ def task_2_1(d: dict[str, int]) -> int:
 
 def task_2_2(prices: dict[str, int]) -> list[str]:
     """Вернуть список строк 'k=v' по словарю prices."""
-    # TODO: реализовать
-    pass
+    result = []
+    for k, v in prices.items():
+        result.append(f"{k}={v}")
+    return result
 
 
 # ------------------------------------------------------------
@@ -130,8 +133,7 @@ def task_2_2(prices: dict[str, int]) -> list[str]:
 
 def task_2_3(d: dict[str, int]) -> list[tuple[str, int]]:
     """Вернуть список пар (ключ, значение) из словаря d."""
-    # TODO: реализовать
-    pass
+    return list(d.items())
 
 
 # ------------------------------------------------------------
@@ -144,8 +146,10 @@ def task_2_3(d: dict[str, int]) -> list[tuple[str, int]]:
 
 def task_2_4() -> tuple[int, int, int]:
     """Вернуть (x, d['b'], len(d)) по коду из условия."""
-    # TODO: реализовать
-    pass
+    d = {"a": 1, "b": 2}
+    d.update({"b": 20, "c": 30})
+    x = d.pop("a")
+    return x, d["b"], len(d)
 
 
 # ------------------------------------------------------------
@@ -157,8 +161,7 @@ def task_2_4() -> tuple[int, int, int]:
 
 def task_2_5() -> int:
     """Вернуть номер правильного варианта (1..4)."""
-    # TODO: реализовать
-    pass
+    return 3
 
 
 # ------------------------------------------------------------
@@ -169,8 +172,11 @@ def task_2_5() -> int:
 
 def task_2_6(prices: dict[str, float], limit: float) -> dict[str, float]:
     """Вернуть словарь товаров с ценой > limit."""
-    # TODO: реализовать
-    pass
+    result = {}
+    for name, price in prices.items():
+        if price > limit:
+            result[name] = price
+    return result
 
 
 # ============================================================
@@ -186,8 +192,10 @@ def task_2_6(prices: dict[str, float], limit: float) -> dict[str, float]:
 
 def task_3_1() -> tuple[int, int]:
     """Вернуть (calc(5), calc(5, 2))."""
-    # TODO: реализовать
-    pass
+    def calc(a, b=10):
+        return a + b
+
+    return calc(5), calc(5, 2)
 
 
 # ------------------------------------------------------------
@@ -197,8 +205,7 @@ def task_3_1() -> tuple[int, int]:
 
 def task_3_2(w: float, h: float) -> float:
     """Вернуть произведение w * h."""
-    # TODO: реализовать
-    pass
+    return w * h
 
 
 # ------------------------------------------------------------
@@ -211,8 +218,7 @@ def task_3_2(w: float, h: float) -> float:
 
 def task_3_3(x: int) -> int:
     """Вернуть квадрат числа x плюс 1."""
-    # TODO: реализовать
-    pass
+    return x ** 2 + 1
 
 
 # ------------------------------------------------------------
@@ -224,8 +230,10 @@ def task_3_3(x: int) -> int:
 
 def task_3_4() -> tuple[str, str]:
     """Вернуть (tag('ok'), tag('hi', suffix='!'))."""
-    # TODO: реализовать
-    pass
+    def tag(text, prefix="[", suffix="]"):
+        return prefix + text + suffix
+
+    return tag("ok"), tag("hi", suffix="!")
 
 
 # ------------------------------------------------------------
@@ -237,8 +245,7 @@ def task_3_4() -> tuple[str, str]:
 
 def task_3_5() -> int:
     """Вернуть номер правильного варианта (1..4)."""
-    # TODO: реализовать
-    pass
+    return 3
 
 
 # ------------------------------------------------------------
@@ -249,8 +256,12 @@ def task_3_5() -> int:
 
 def task_3_6(x: float, low: float = 0, high: float = 100) -> float:
     """Ограничить значение x диапазоном [low, high]."""
-    # TODO: реализовать
-    pass
+    if x < low:
+        return low
+    elif x > high:
+        return high
+    else:
+        return x
 
 
 # ============================================================
@@ -267,8 +278,7 @@ def task_3_6(x: float, low: float = 0, high: float = 100) -> float:
 
 def task_4_1() -> str:
     """Вернуть строку, которую выведет блок try/except."""
-    # TODO: реализовать
-    pass
+    return "zero"
 
 
 # ------------------------------------------------------------
@@ -278,8 +288,10 @@ def task_4_1() -> str:
 
 def task_4_2(s: str) -> int:
     """Вернуть int(s) или 0 при ValueError."""
-    # TODO: реализовать
-    pass
+    try:
+        return int(s)
+    except ValueError:
+        return 0
 
 
 # ------------------------------------------------------------
@@ -294,8 +306,10 @@ def task_4_2(s: str) -> int:
 
 def task_4_3(s: str) -> int:
     """Вернуть int(s) или -1 при ошибке преобразования строки."""
-    # TODO: реализовать
-    pass
+    try:
+        return int(s)
+    except ValueError:
+        return -1
 
 
 # ------------------------------------------------------------
@@ -314,8 +328,17 @@ def task_4_3(s: str) -> int:
 
 def task_4_4() -> list[str]:
     """Вернуть итоговый список log."""
-    # TODO: реализовать
-    pass
+    log = []
+    try:
+        x = int("42")
+        log.append("ok")
+    except ValueError:
+        log.append("err")
+    else:
+        log.append("else")
+    finally:
+        log.append("fin")
+    return log
 
 
 # ------------------------------------------------------------
@@ -327,8 +350,7 @@ def task_4_4() -> list[str]:
 
 def task_4_5() -> int:
     """Вернуть номер правильного варианта (1..4)."""
-    # TODO: реализовать
-    pass
+    return 3
 
 
 # ------------------------------------------------------------
@@ -339,8 +361,10 @@ def task_4_5() -> int:
 
 def task_4_6(a, b) -> float | None:
     """Вернуть a / b или None при ZeroDivisionError / TypeError."""
-    # TODO: реализовать
-    pass
+    try:
+        return a / b
+    except (ZeroDivisionError, TypeError):
+        return None
 
 
 # ============================================================
@@ -355,8 +379,7 @@ def task_4_6(a, b) -> float | None:
 
 def task_5_1() -> tuple[int, int]:
     """Вернуть (math.ceil(4.1), math.floor(4.9))."""
-    # TODO: реализовать
-    pass
+    return math.ceil(4.1), math.floor(4.9)
 
 
 # ------------------------------------------------------------
@@ -366,8 +389,7 @@ def task_5_1() -> tuple[int, int]:
 
 def task_5_2(a: float, b: float) -> float:
     """Вернуть sqrt(a ** 2 + b ** 2)."""
-    # TODO: реализовать
-    pass
+    return math.sqrt(a ** 2 + b ** 2)
 
 
 # ------------------------------------------------------------
@@ -379,8 +401,8 @@ def task_5_2(a: float, b: float) -> float:
 
 def task_5_3(x: float) -> float:
     """Вернуть квадратный корень из x."""
-    # TODO: реализовать
-    pass
+    from math import sqrt
+    return sqrt(x)
 
 
 # ------------------------------------------------------------
@@ -392,8 +414,8 @@ def task_5_3(x: float) -> float:
 
 def task_5_4() -> tuple[int, int]:
     """Вернуть (c['a'], c['n']) для Counter('banana')."""
-    # TODO: реализовать
-    pass
+    c = Counter("banana")
+    return c["a"], c["n"]
 
 
 # ------------------------------------------------------------
@@ -405,8 +427,7 @@ def task_5_4() -> tuple[int, int]:
 
 def task_5_5() -> int:
     """Вернуть номер правильного варианта (1..4)."""
-    # TODO: реализовать
-    pass
+    return 3
 
 
 # ------------------------------------------------------------
@@ -417,8 +438,8 @@ def task_5_5() -> int:
 
 def task_5_6(raw_json: str) -> float:
     """Распарсить JSON-строку и вернуть price * qty."""
-    # TODO: реализовать
-    pass
+    data = json.loads(raw_json)
+    return data["price"] * data["qty"]
 
 
 # ============================================================
