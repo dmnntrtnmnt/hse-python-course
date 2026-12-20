@@ -18,48 +18,46 @@
 #        и метод total_cost() (сумма subtotal() всех позиций).
 #   1.5. В Cart реализовать метод clear(), очищающий корзину.
 
-
 class CartItem:
     def __init__(self, name: str, price: float, qty: int = 1):
-        # TODO: реализовать (подзадача 1.1)
-        pass
+        self.name = name
+        self.price = price
+        self.qty = qty
 
     def subtotal(self) -> float:
         """Вернуть стоимость позиции price * qty."""
-        # TODO: реализовать (подзадача 1.2)
-        pass
+        return self.price * self.qty
 
     def __str__(self) -> str:
         """Вернуть строку '<name> x<qty> = <subtotal>'."""
-        # TODO: реализовать (подзадача 1.2)
-        pass
+        return f"{self.name} x{self.qty} = {self.subtotal()}"
 
 
 class Cart:
     def __init__(self):
-        # TODO: реализовать (подзадача 1.3)
-        pass
+        self.items = []
 
     def add_item(self, item: CartItem) -> None:
         """Добавить позицию item в корзину."""
-        # TODO: реализовать (подзадача 1.3)
-        pass
+        self.items.append(item)
 
     def total_units(self) -> int:
         """Вернуть общее число единиц товаров в корзине."""
-        # TODO: реализовать (подзадача 1.4)
-        pass
+        total = 0
+        for item in self.items:
+            total += item.qty
+        return total
 
     def total_cost(self) -> float:
         """Вернуть общую стоимость корзины."""
-        # TODO: реализовать (подзадача 1.4)
-        pass
+        total = 0.0
+        for item in self.items:
+            total += item.subtotal()
+        return total
 
     def clear(self) -> None:
         """Очистить список позиций корзины."""
-        # TODO: реализовать (подзадача 1.5)
-        pass
-
+        self.items.clear()
 
 # ============================================================
 # Assert-тесты
